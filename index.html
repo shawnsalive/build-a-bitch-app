@@ -1,1 +1,145 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build-a-Dream Person</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 90%;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .controls { flex: 1; min-width: 300px; }
+        h1 { color: #d81b60; margin-bottom: 10px; }
+        p.subtitle { margin-bottom: 30px; color: #666; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        select {
+            width: 100%; padding: 12px; border: 2px solid #ddd;
+            border-radius: 8px; font-size: 16px; outline: none; transition: 0.3s;
+        }
+        select:focus { border-color: #d81b60; }
+        button {
+            width: 100%; padding: 15px; background-color: #d81b60; color: white;
+            border: none; border-radius: 50px; font-size: 18px; font-weight: bold;
+            cursor: pointer; transition: transform 0.2s, background-color 0.2s; margin-top: 10px;
+        }
+        button:hover { background-color: #ad1457; transform: scale(1.02); }
+        .preview-area {
+            flex: 1; min-width: 300px; background-color: #f8f9fa;
+            border: 3px dashed #d81b60; border-radius: 15px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            min-height: 400px; text-align: center; padding: 20px;
+        }
+        .avatar-box { font-size: 100px; margin-bottom: 20px; }
+        .stats-card {
+            background: white; padding: 15px; border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 80%;
+            opacity: 0; transform: translateY(20px); transition: all 0.5s ease;
+        }
+        .visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="controls">
+            <h1>Build-a-Dream</h1>
+            <p class="subtitle">Customize your perfect partner.</p>
+
+            <div class="form-group">
+                <label>Identify As</label>
+                <select id="gender">
+                    <option value="neutral">Select...</option>
+                    <option value="woman">Woman</option>
+                    <option value="man">Man</option>
+                    <option value="nonbinary">Non-Binary / Any</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Vibe / Style</label>
+                <select id="vibe">
+                    <option value="chill">Chill & Relaxed</option>
+                    <option value="business">Business Professional</option>
+                    <option value="party">Party / Social</option>
+                    <option value="sporty">Athletic & Sporty</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Key Personality Trait</label>
+                <select id="trait">
+                    <option value="funny">Funny & Witty</option>
+                    <option value="smart">Intellectual & Smart</option>
+                    <option value="kind">Kind & Caring</option>
+                    <option value="wild">Wild & Spontaneous</option>
+                </select>
+            </div>
+
+            <button onclick="buildPerson()">✨ Build My Dream Person</button>
+        </div>
+
+        <div class="preview-area">
+            <div id="avatar" class="avatar-box">❓</div>
+            <div id="result-card" class="stats-card">
+                <h3 id="result-title">Waiting...</h3>
+                <p id="result-desc">Select options and click Build!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function buildPerson() {
+            const gender = document.getElementById('gender').value;
+            const vibe = document.getElementById('vibe').value;
+            const trait = document.getElementById('trait').value;
+            const avatarEl = document.getElementById('avatar');
+            const titleEl = document.getElementById('result-title');
+            const descEl = document.getElementById('result-desc');
+            const cardEl = document.getElementById('result-card');
+
+            let emoji = "😎"; 
+            if (gender === "woman") {
+                if (vibe === "business") emoji = "👩‍💼";
+                else if (vibe === "sporty") emoji = "🏋️‍♀️";
+                else if (vibe === "party") emoji = "💃";
+                else emoji = "👩";
+            } else if (gender === "man") {
+                if (vibe === "business") emoji = "👨‍💼";
+                else if (vibe === "sporty") emoji = "🏋️‍♂️";
+                else if (vibe === "party") emoji = "🕺";
+                else emoji = "👨";
+            } else {
+                if (vibe === "business") emoji = "🧑‍💼";
+                else if (vibe === "sporty") emoji = "🤸";
+                else if (vibe === "party") emoji = "🧞";
+                else emoji = "🧑";
+            }
+
+            avatarEl.innerHTML = emoji;
+            titleEl.innerText = "It's a Match!";
+            descEl.innerText = `You built a ${trait} ${gender} who loves the ${vibe} lifestyle.`;
+            cardEl.classList.add('visible');
+        }
+    </script>
+</body>
+</html>
